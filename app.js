@@ -682,7 +682,7 @@ function arrancar() {
   if (sesionActiva()) pedirPantalla();
   if (DATA) avisarRestaurada();
 }
-const VERSION_APP = 'v13.9';
+const VERSION_APP = 'v13.10';
 // Versión del script de Apps Script que espera esta app (SCRIPT_VERSION en AppGym.js); si la hoja trae una anterior, Ajustes avisa
 const SCRIPT_ESPERADO = '9.4';
 const versionNum = v => String(v || '0').split('.').map(Number).reduce((a, x, i) => a + x / Math.pow(100, i), 0);

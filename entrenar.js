@@ -769,23 +769,33 @@ function fotoChica(cv) {
   c.getContext('2d').drawImage(cv, 0, 0, c.width, c.height);
   return c.toDataURL('image/jpeg', 0.72);
 }
-let FOTO_EJ = null;
+// En las listas: la foto de tu máquina si la tomaste; si no, el dibujo del músculo (v13.10)
+function caraEj(ex) {
+  const f = fotoMaqDe(fotoDeEj(ex));
+  return f ? html`<img class="fig-foto" src="${f}" alt="">` : musculoSvg([zonaDe(ex)]);
+}
+let FOTO_EJ = null, FOTO_DE_LISTA = false;   // FOTO_DE_LISTA: se pidió desde «Varias máquinas», al terminar se regresa ahí
 function fotoParaEjercicio(name) {
+  const ex = exDe(name), abierto = $('modal').classList.contains('show');
+  FOTO_DE_LISTA = /^@maq-/.test(name) && abierto && !!$('sheet').querySelector('.mq-l');
+  $('sheet').innerHTML = html`<div class="row between ajhead"><div class="t2">Foto de la máquina</div><button class="cerrar" ${on('cerrarModal')} aria-label="Cerrar">✕</button></div>` +
+    html`<p class="fm-txt">${ex ? ex.ejercicio : (maquinaPorId(name.slice(5)) || {}).n || ''}</p><button class="btn block" ${on('elegirFotoEj', name, false)}>Tomar foto</button><button class="btn ghost block" ${on('elegirFotoEj', name, true)}>Elegir de la galería</button>`;
+  if (!abierto) abrirModal();
+}
+function elegirFotoEj(name, galeria) {
   FOTO_EJ = name;
-  let inp = $('fotoEj');
-  if (!inp) {
-    inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.id = 'fotoEj'; inp.style.display = 'none'; inp.setAttribute('capture', 'environment');
-    inp.addEventListener('change', async () => {
-      const f = inp.files && inp.files[0]; inp.value = '';
-      if (!f || !FOTO_EJ) return;
-      try { const r = await achicarFoto(f, 1280); if (guardarFotoMaq(FOTO_EJ, fotoChica(r.cv))) { hap('ok'); toast('Foto guardada ✓'); } }
-      catch (e) { toast(e.message); }
-      if (/^@maq-/.test(FOTO_EJ) && $('sheet').querySelector('.mq-l')) pintarMaquinas(); else cerrarModal();   // desde «Varias máquinas» se queda ahí
-      pintarEntrenar();
-    });
-    document.body.appendChild(inp);
-  }
-  inp.click();
+  if ($('fotoEj')) $('fotoEj').remove();
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.id = 'fotoEj'; inp.style.display = 'none';
+  if (!galeria) inp.setAttribute('capture', 'environment');
+  inp.addEventListener('change', async () => {
+    const f = inp.files && inp.files[0]; inp.remove();
+    if (!f || !FOTO_EJ) return;
+    try { const r = await achicarFoto(f, 1280); if (guardarFotoMaq(FOTO_EJ, fotoChica(r.cv))) { hap('ok'); toast('Foto guardada'); } }
+    catch (e) { return toast(e.message); }
+    if (FOTO_DE_LISTA) pintarMaquinas(); else cerrarModal();
+    pintarEntrenar();
+  });
+  document.body.appendChild(inp); inp.click();
 }
 function verFotoMaq(name, borrar) {
   const ex = exDe(name);
@@ -793,7 +803,7 @@ function verFotoMaq(name, borrar) {
     html`<img class="maqfoto" style="max-height:60vh;object-fit:contain" src="${fotoMaqDe(name)}" alt="">` +
     (borrar ? html`<div class="muted" style="margin:4px 0 8px">¿Quitar esta foto? Solo se borra de este celular.</div><div class="acts"><button class="btn ghost" ${on('verFotoMaq', name)}>No</button>` +
       html`<button class="btn" ${on('quitarFotoMaq', name)}>Sí, quitarla</button></div>`
-      : html`<div class="acts"><button class="btn ghost" ${on('verFotoMaq', name, true)}>Quitar</button><button class="btn" ${on('fotoParaEjercicio', name)}>Tomar otra</button></div>`);
+      : html`<div class="acts"><button class="btn ghost" ${on('verFotoMaq', name, true)}>Quitar</button><button class="btn" ${on('fotoParaEjercicio', name)}>Cambiar</button></div>`);
   if (!$('modal').classList.contains('show')) abrirModal();
 }
 /* ----- Animación del movimiento (animaciones.js): se dibuja sola, sin video ni internet ----- */

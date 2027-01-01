@@ -107,7 +107,7 @@ const enNavegadorDelTelefono = () => !NATIVO && /Android/i.test(navigator.userAg
 function pintarRecibe() {
   const R = RECIBE, r = R.r, nuevos = DATA ? r.ej.filter(e => !loTengo(e.nombre)) : [], hoyR = DATA && rutinaHoy(), guardada = compartidas().some(x => x.id === r.id);
   const fila = e => { const ex = DATA && loTengo(e.nombre), f = e.ficha, z = ex ? zonaDe(ex) : f ? PLAN.MUSCULOS[f.musculo][0] : '';
-    return html`<div class="dia-fila">${musculoSvg([z])}<div class="txt"><b>${ex ? ex.ejercicio : e.nombre}</b><span>${!DATA || ex ? z : f ? 'Nuevo: se agrega a tus ejercicios' : 'No se puede agregar: actualiza la app'}</span></div></div>`; };
+    return html`<div class="dia-fila">${ex ? caraEj(ex) : musculoSvg([z])}<div class="txt"><b>${ex ? ex.ejercicio : e.nombre}</b><span>${!DATA || ex ? z : f ? 'Nuevo: se agrega a tus ejercicios' : 'No se puede agregar: actualiza la app'}</span></div></div>`; };
   $('sheet').innerHTML = html`<div class="row between ajhead"><div class="t2">Te compartieron una rutina</div><button class="cerrar" ${on('cerrarModal')} aria-label="Cerrar">✕</button></div>` +
     html`<div class="co-que"><b>${r.nombre}</b><span>${plural(r.ej.length, 'ejercicio', 'ejercicios')}${nuevos.length ? ', ' + plural(nuevos.length, 'nuevo', 'nuevos') : ''}</span></div>` +
     (enNavegadorDelTelefono() ? html`<a class="btn block co-app" href="gymmb://rutina/${r.id}">Abrir en mi app Gym</a><p class="nv-nota">¿No se abre? Copia el link y en la app, en Entrenar, toca «Me compartieron una rutina».</p><button class="btn ghost block" ${on('copiarRecibida')}>Copiar link</button>` : '') +

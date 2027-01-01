@@ -232,3 +232,5 @@ body[data-dia=foco] .ex.open .ex-name { font-size: 22px; line-height: 1.15; lett
 .co-tit { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .co-btn { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--pri-weak); color: var(--pri-t); font: inherit; font-weight: 650; }
 .co-links { display: flex; gap: 18px; }
 .co-lista + .nv-nota { margin-bottom: 14px; }
+/* La foto de tu máquina en las listas (v13.10): un poco más grande que el dibujo, para reconocerla */
+.fig-foto { flex: none; width: 60px; height: 60px; margin: 2px 5px 2px -5px; border-radius: 12px; object-fit: cover; background: var(--card2); } .dia-fila.ok .fig-foto { opacity: .55; } .fm-txt { margin: 0 0 14px; color: var(--muted); }
