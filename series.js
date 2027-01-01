@@ -86,7 +86,7 @@ function menuEjercicio(k) {
   if (!st.sets.some(s => s.t === 'C') && calientaConSeries(ex)) h += item('', 'Agregar calentamiento', 'Series ligeras antes del peso de trabajo', on('cerrarY', 'agregarCalentamiento', k));
   if (!esPar(k) && puedeMaquinas()) { const l = maquinasDe(k); h += item('', 'Varias máquinas', l.length ? l.map(m => m.n).join(' · ') : 'Si tu gym tiene más de una, cada una lleva su propio peso', on('abrirMaquinas', k)); }
   h += fotoMaqDe(fotoDeEj(ex)) ? item('', 'Foto de tu máquina', 'Verla, cambiarla o quitarla', on('verFotoMaq', fotoDeEj(ex)))
-    : item('', 'Tómale foto a la máquina', 'Te aparece en el ejercicio para reconocerla en el gym', on('cerrarY', 'fotoParaEjercicio', fotoDeEj(ex)));
+    : item('', 'Agregar foto de tu máquina', 'Sale aquí y en tu rutina, para saber cuál es', on('cerrarY', 'fotoParaEjercicio', fotoDeEj(ex)));
   h += item('', ex.ajuste ? 'Editar ajuste de máquina' : 'Ajuste de máquina', ex.ajuste || 'Asiento, banco o agarre: te aparece siempre', on('cerrarY', 'editarAjuste', k));
   h += item('', 'Paso del equipo: ' + pasoEj(ex, st) + ' ' + st.unit + (ex.pasoFijo ? '' : ' (supuesto)'), 'El cambio de peso más chico que permite; toca para cambiarlo', on('menuPaso', k));
   h += item('', st.notas ? 'Editar nota de hoy' : 'Nota de hoy', st.notas || 'Solo de esta sesión: «hombro cargado», «dormí mal»', on('notaDeHoy', k));
@@ -164,7 +164,7 @@ function cuerpoEjercicio(ex, st) {
   let h = selectorMaquina(ex);
   h += fotoH || animH ? html`<div class="exvis${fotoH && animH ? ' dos' : ''}">${fotoH}${animH}</div>` : '';
   h += botonAnim(ex, false);
-  if (!foto && facil) h += html`<button class="exfoto-vacia" ${on('fotoParaEjercicio', fotoDeEj(ex))}>Tómale foto a tu máquina<small>Para reconocerla la próxima vez</small></button>`;
+  if (!foto && !ex.sinPeso && !esPar(ex.name)) h += html`<button class="exfoto-vacia" ${on('fotoParaEjercicio', fotoDeEj(ex))}>Agregar foto de tu máquina<small>Sale aquí y en tu rutina, para saber cuál es</small></button>`;
   h += html`<div class="row between" style="margin-bottom:10px"><div class="muted">${ex.min}–${ex.max} reps · ${ex.howTo}${
     vars.length ? html` <button class="equipo" ${on('elegirCambio', ex.name)}>${ex.modalidad || 'Equipo'} ⇄</button>` : ''}</div>` +
     html`<div class="unit" role="group" aria-label="Unidad de peso de toda la app">${['kg', 'lb'].map(u => html`<button class="${st.unit === u ? 'on' : ''}" aria-pressed="${st.unit === u ? 'true' : 'false'}" ${on('setUnit', ex.name, String(u))}>${u}</button>`)}</div></div>`;

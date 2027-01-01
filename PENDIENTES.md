@@ -16,6 +16,10 @@ Actualizado: 03/12/2026. Pega este archivo (o su link) al empezar un chat nuevo.
 Versiones que deben ir juntas: `VERSION_APP` en `app.js` = `VERSION` en `sw.js` (`herramientas/revisar.js` falla si no).
 `SCRIPT_ESPERADO` (en `app.js`, junto a `VERSION_APP`) ≤ `SCRIPT_VERSION` en `AppGym.js`. El `versionName` del APK sale de `VERSION_APP`.
 
+## v13.10 (31/12): la foto de tu máquina, a la vista
+
+- «Agregar foto de tu máquina» sale en cada ejercicio con peso (antes solo en modo sencillo o en el menú ⋮), con cámara o galería. En las listas (rutina, entrenando y al buscar) la foto reemplaza el dibujo del músculo (`caraEj`). Sigue guardada solo en el celular y va en el respaldo; no viaja en una rutina compartida.
+
 ## v13.9 (30/12): compartir rutinas, animaciones con IA y el descanso en la barra
 
 - `compartir.js`: «Compartir» en la rutina (por empezar o empezada). La rutina va completa dentro del link, después de `#rutina=` (JSON comprimido en base64url): no se guarda en ningún servidor. Van ejercicios y sus animaciones, nunca pesos ni registros. `leerRutina`/`revisarRutina` limpian lo que llega; los ejercicios que faltan se crean al tocar «Usarla hoy» (`crearEjercicio`, en `nuevo.js`, celular u hoja).

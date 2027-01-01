@@ -119,7 +119,7 @@ function detalleFila(ex) {
 // Para acomodar la rutina: ninguno es fijo, todos se mueven, se cambian por otro o se quitan
 function filaEjercicio(n, i, r) {
   const ex = exDe(n), abre = DIA.edita === n;
-  return html`<div class="dia-fila${abre ? ' abre' : ''}"><button class="cuerpo" ${on('diaEditar', n)} aria-expanded="${abre ? 'true' : 'false'}">${musculoSvg([zonaDe(ex)])}<div class="txt"><b>${ex.ejercicio}</b><span>${detalleFila(ex)}</span></div></button><span class="min num">${Math.max(1, Math.round(minEjercicio(n)))} min</span><button class="dia-x" ${on('diaQuitar', n)} aria-label="Quitar ${ex.ejercicio}">✕</button>${
+  return html`<div class="dia-fila${abre ? ' abre' : ''}"><button class="cuerpo" ${on('diaEditar', n)} aria-expanded="${abre ? 'true' : 'false'}">${caraEj(ex)}<div class="txt"><b>${ex.ejercicio}</b><span>${detalleFila(ex)}</span></div></button><span class="min num">${Math.max(1, Math.round(minEjercicio(n)))} min</span><button class="dia-x" ${on('diaQuitar', n)} aria-label="Quitar ${ex.ejercicio}">✕</button>${
       abre ? html`<div class="mas"><button ${on('diaCambio', n)}>Cambiar</button><button ${on('diaMover', n, -1)}${i ? '' : ' disabled'}>Subir</button><button ${on('diaMover', n, 1)}${i < r.ej.length - 1 ? '' : ' disabled'}>Bajar</button><button ${on('diaQuitar', n)}>Quitar</button><button class="ancho" ${on('editarEjercicio', n)}>Editar el ejercicio</button>${
         DATA.local ? html`<button class="ancho" ${on('diaNunca', n)}>No volver a ponerlo en mi plan</button>` : ''}</div>` : ''}</div>`;
 }
@@ -128,7 +128,7 @@ function filaViva(n, r, sigue) {
   const ex = exDe(n), st = state[n], hecho = cardDone(n), t = trabajoDe(st), van = t.filter(s => s.ok).length, log = sesion().log.find(l => l.name === n), junto = r.act.length > 1 && r.act.includes(n);
   const uDe = log ? log.unit : ex.unit, uA = unidadPref() || uDe;
   const det = hecho ? resumenSets(setsEn(log ? log.sets : ex.hoySets || [], uDe, uA)) + ' ' + (ex.sinPeso ? '' : uA) : van ? html`<em>${van} de ${t.length} series${junto ? ', a la vez' : ''}</em>` : junto ? html`<em>A la vez</em>` : detalleFila(ex);
-  return html`<div class="dia-fila viva${hecho ? ' ok' : ''}${sigue ? ' sigue' : ''}"><button class="cuerpo" ${hecho ? on('abrir', n) : on('diaAbrir', n)}>${musculoSvg([zonaDe(ex)])}<div class="txt">${sigue ? html`<i>Sigue</i>` : ''}<b>${ex.ejercicio}</b><span>${det}</span></div></button>${
+  return html`<div class="dia-fila viva${hecho ? ' ok' : ''}${sigue ? ' sigue' : ''}"><button class="cuerpo" ${hecho ? on('abrir', n) : on('diaAbrir', n)}>${caraEj(ex)}<div class="txt">${sigue ? html`<i>Sigue</i>` : ''}<b>${ex.ejercicio}</b><span>${det}</span></div></button>${
     hecho ? html`<span class="dia-chk">${crudo(ICO.check)}</span>` : html`<span class="min num">${Math.max(1, Math.round(minEjercicio(n)))} min</span><button class="dia-chk" ${on('diaHecho', n)} aria-label="Registrar ${ex.ejercicio} como estaba planeado">${crudo(ICO.check)}</button>`}${
     hecho && OPEN === n ? html`<div class="mas"><button ${on('corregir', n)}>Corregir</button>${st.uid ? html`<button ${on('diaDeshacer', n)}>Borrar registro</button>` : ''}</div>` : ''}</div>`;
 }
@@ -190,7 +190,7 @@ function listaElegir(r) {
   const duele = e => (e.ev || []).filter(x => mol.includes(x)), tuyo = e => (e.propio ? 3 : 0) + (e.anterior.length ? 2 : 0) + (e.bloque ? 1 : 0) + (de && e.variante && e.variante === de.variante ? 4 : 0);
   l.sort((a, b) => (duele(a).length ? 1 : 0) - (duele(b).length ? 1 : 0) || tuyo(b) - tuyo(a));
   const fila = e => { const si = DIA.eleg.includes(e.name), d = duele(e);
-    return html`<button class="dia-fila sel${si ? ' on' : ''}"${modo === 'agregar' ? html` aria-pressed="${si ? 'true' : 'false'}"` : ''} ${on(modo === 'junto' ? 'diaSumar' : modo === 'cambio' ? 'diaCambiaPor' : 'diaMarcarEj', e.name)}>${musculoSvg([zonaDe(e)])}<div class="txt"><b>${e.ejercicio}</b><span>${EQUIPO_TXT[equipoDe(e)]}${e.inc < 0 ? ', el peso te ayuda' : ''}${e.propio ? ', tuyo' : ''}${
+    return html`<button class="dia-fila sel${si ? ' on' : ''}"${modo === 'agregar' ? html` aria-pressed="${si ? 'true' : 'false'}"` : ''} ${on(modo === 'junto' ? 'diaSumar' : modo === 'cambio' ? 'diaCambiaPor' : 'diaMarcarEj', e.name)}>${caraEj(e)}<div class="txt"><b>${e.ejercicio}</b><span>${EQUIPO_TXT[equipoDe(e)]}${e.inc < 0 ? ', el peso te ayuda' : ''}${e.propio ? ', tuyo' : ''}${
       e.anterior.length ? ', última ' + resumenSets(e.anterior) : ''}${d.length ? html`<em>Carga ${d.map(x => PUNTOS_DOLOR[x][0].toLowerCase()).join(' y ')}</em>` : ''}</span></div>${modo === 'agregar' ? html`<i class="dia-mk">${crudo(ICO.check)}</i>` : ''}</button>`; };
   const mios = modo === 'junto' ? l.filter(e => r.ej.includes(e.name)) : [], otros = l.filter(e => !mios.includes(e));
   return html`${l.length ? '' : html`<p class="dia-vacio">No hay ejercicios con ese filtro.${DIA.filtro ? html` <button class="link" ${on('diaFiltro', '')}>Ver todos</button>` : ''}</p>`}${

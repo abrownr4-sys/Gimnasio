@@ -50,7 +50,8 @@ const ayer = '2026-10-26';
   await p.evaluate(() => { const c = document.querySelector('.ex.open'); window.scrollTo(0, c.getBoundingClientRect().top + scrollY - 10); });
   await p.screenshot({ path: TMP + '/sencillo-ejercicio.png' });
   // Foto de la máquina desde la tarjeta
-  const [fc] = await Promise.all([p.waitForEvent('filechooser'), p.click('.ex.open .exfoto-vacia')]);
+  await p.click('.ex.open .exfoto-vacia'); await p.waitForTimeout(250);
+  const [fc] = await Promise.all([p.waitForEvent('filechooser'), p.click('#sheet .btn:has-text("Tomar foto")')]);
   await fc.setFiles(IMAGEN); await p.waitForTimeout(800);
   ok('Foto guardada y se ve en la tarjeta', await p.locator('.ex.open img.exfoto').count() === 1);
   const kb = await p.evaluate(() => IDB.todas().then(m => Math.round(Object.values(m).join('').length / 1024)));
